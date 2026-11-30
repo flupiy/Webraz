@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">>
+    <title>Форма</title>
+	<link rel="stylesheet" href="style.css">
+	</head>
+<body>
+<div class="order-block">
+    <h2>Оформление заказа</h2>
+
+    <!-- Форма ввода -->
+    <div class="order-form">
+        <div class="form-group">
+            <label for="order-customer">Покупатель:</label>
+            <input type="text" id="order-customer" placeholder="Иванов И.И.">
+        </div>
+        <div class="form-group">
+            <label for="order-date">Дата:</label>
+            <input type="date" id="order-date">
+        </div>
+        <div class="form-group">
+            <label for="order-product">Товар:</label>
+            <input type="text" id="order-product" placeholder="Название товара">
+        </div>
+        <div class="form-group">
+            <label for="order-price">Цена (руб.):</label>
+            <input type="number" id="order-price" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+            <label for="order-quantity">Количество:</label>
+            <input type="number" id="order-quantity" min="1" value="1">
+        </div>
+        <button type="button" id="add-order-btn">Добавить в заказ</button>
+    </div>
+
+    <!-- Таблица вывода -->
+    <table id="order-table">
+        <thead>
+            <tr>
+                <th>Покупатель</th>
+                <th>Дата</th>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Количество</th>
+                <th>Стоимость</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Сюда будут добавляться строки -->
+        </tbody>
+    </table>
+
+    <!-- Итоговая стоимость -->
+    <div class="order-total">
+        Общая стоимость заказа: <span id="order-total-sum">0.00</span> руб.
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Находим кнопку и вешаем на неё обработчик
+    const addBtn = document.getElementById('add-order-btn');
+    
+    if (addBtn) {
+        // Переменная для хранения общей суммы (локальная для этого блока)
+        let totalSum = 0;
+
+        addBtn.addEventListener('click', function() {
+            // 1. Получаем значения из полей
+            const customer = document.getElementById('order-customer').value.trim();
+            const date = document.getElementById('order-date').value;
+            const product = document.getElementById('order-product').value.trim();
+            const price = parseFloat(document.getElementById('order-price').value);
+            const quantity = parseInt(document.getElementById('order-quantity').value);
+
+            // 2. Валидация (проверка на заполненность и корректность)
+            if (!customer || !date || !product || isNaN(price) || isNaN(quantity) || price < 0 || quantity < 1) {
+                alert('Пожалуйста, заполните все поля корректно!');
+                return;
+            }
+
+            // 3. Вычисляем стоимость строки
+            const itemTotal = price * quantity;
+            
+            // 4. Прибавляем к общей сумме
+            totalSum += itemTotal;
+
+            // 5. Создаем новую строку таблицы
+            const tbody = document.querySelector('#order-table tbody');
+            const tr = document.createElement('tr');
+            
+            // Заполняем ячейки
+            tr.innerHTML = `
+                <td>${customer}</td>
+                <td>${date}</td>
+                <td>${product}</td>
+                <td>${price.toFixed(2)}</td>
+                <td>${quantity}</td>
+                <td>${itemTotal.toFixed(2)}</td>
+            `;
+            
+            // Добавляем строку в таблицу
+            tbody.appendChild(tr);
+
+            // 6. Обновляем итоговую сумму на странице
+            document.getElementById('order-total-sum').textContent = totalSum.toFixed(2);
+
+            // 7. Очищаем поля для следующего товара (кроме покупателя и даты, их обычно не меняют)
+            document.getElementById('order-product').value = '';
+            document.getElementById('order-price').value = '';
+            document.getElementById('order-quantity').value = '1';
+            document.getElementById('order-product').focus(); // Ставим курсор обратно в поле "Товар"
+        });
+    }
+});
+</script>
+</body>
+</html>
