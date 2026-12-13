@@ -1,50 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Домашняя страница студента</title>
+    <meta charset="utf-8">
+    <title>Главная — Ульяна Махнева</title>
     <link rel="stylesheet" href="style.css">
-  <div class="menu-container">
-        <div class="menu-title">СЛОЙ МЕНЮ</div>
-        <br>
-        <a href="tablicy.html" class="menu-link">Таблицы</a>
-        <a href="anketa.html" class="menu-link">Анкета</a>
-      <a href="zadanie_5.html" class="menu-link">Динамические таблицы</a>
-      <a href="Ex4.html" class="menu-link">Практическая работы 9. Задание 1</a>
-      <a href="Ex5.html" class="menu-link">Практическая работа 9. Задание 2</a>
-      <a href="Ex6.html" class="menu-link">Практическая работа 9. Задание 3</a>
-      <a href="Ex7.html" class="menu-link">Практическая работа 9. Задание 4</a>
-      <a href="Ex8.html" class="menu-link">Практическая работа 9. Задание 5</a>
-    <a href="Ex13.html" class="menu-link">Картинка</a>
-      <a href="uprazhnenie_15.html" class="menu-link">Ссылки на картинке</a>
-      <a href="map5.html" class="menu-link">Карта с ссылками</a>
-      <a href="Ex15.html" class="menu-link">Киргизова задание 6</a>
-      <a href="k1.html" class="menu-link">Янцев 6.1-6.2</a>
-      <a href="kvadrat.html" class="menu-link">9.11</a>
-      <a href="Список.html" class="menu-link">16.11</a>
-      <a href="svetofor.html" class="menu-link">23.11</a>
-        <a href="Form.html" class="menu-link">30.11</a>
-      <br>
-    </div>
 </head>
 <body>
-    <p>Это сайт принадлежит <i>Махневой Ульяне Викторовне</i></p>
-    <img src="2.jpg" alt="Изображение">
-    <p>Почта: </p>
+<script src="menu.js"></script>
+<h1>Домашняя страница студента</h1>
+
+<div class="task-card">
+    <p>Это сайт принадлежит <strong>Махневой Ульяне Викторовне</strong>.</p>
+    <img src="2.jpg" alt="Фото студентки" style="max-width:320px; border-radius:10px;">
+    <p>Почта:</p>
     <ol>
         <li>ylim26@icloud.com</li>
         <li>ksu201450@gmail.com</li>
     </ol>
+</div>
+
+<div class="task-card">
     <p>Сайт колледжа: <a href="https://slobkoll.ru">https://slobkoll.ru</a></p>
     <p>Мой колледж: КОГПОБУ Слободской колледж педагогики и социальных отношений</p>
-    <p>Моя группа 24П-1</p>
-    <p>Моя будущая профессия - программист</p>
+    <p>Моя группа: 24П-1</p>
+    <p>Моя будущая профессия: программист</p>
     <p>Мои увлечения:</p>
     <ul>
         <li>игры</li>
         <li>книги</li>
     </ul>
-    <video src="https://rutube.ru/video/68e0accf7a1291aa3580ba2b2cb2e648/?r=plwd.mp4" controls width="300"></video>
-      <audio src="music.mp3" controls>Музыка</audio>
-      </audio>
+</div>
+
+<div class="task-card">
+    <video src="video.mp4" controls width="420" style="max-width:100%;"></video>
+    <p><audio src="music.mp3" controls style="width:100%; max-width:420px;">Музыка</audio></p>
+</div>
+</main>
 </body>
 </html>

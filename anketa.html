@@ -1,41 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
 <title>Анкета</title>
   <link rel="stylesheet" href="style.css">
-   <!-- Блок меню -->
-    <div class="menu-container">
-        <div class="menu-title">СЛОЙ МЕНЮ</div>
-        <br>
-      <a href="index.html" class="menu-link">Главная</a>
-        <a href="tablicy.html" class="menu-link">Таблицы</a>
-      <a href="zadanie_5.html" class="menu-link">Динамические таблицы</a>
-      <a href="Ex4.html" class="menu-link">Практическая работы 9. Задание 1</a>
-      <a href="Ex5.html" class="menu-link">Практическая работа 9. Задание 2</a>
-      <a href="Ex6.html" class="menu-link">Практическая работа 9. Задание 3</a>
-      <a href="Ex7.html" class="menu-link">Практическая работа 9. Задание 4</a>
-      <a href="Ex8.html" class="menu-link">Практическая работа 9. Задание 5</a>
-      <a href="Ex13.html" class="menu-link">Картинка</a>
-      <a href="uprazhnenie_15.html" class="menu-link">Ссылки на картинке</a>
-      <a href="map5.html" class="menu-link">Карта с ссылками</a>
-      <br>
-    </div>
-</head>
+   
+    </head>
 <body>
+<script src="menu.js"></script>
 <FORM name="mainForm">
 
-<!-- Поле ввода -->
+
 <BR>Фамилия:
 <BR><INPUT TYPE='text' id="surname" VALUE='Иванов'><BR>
 
-<!-- Группа переключателей -->
+
 <H2>Группа переключателей</H2>
 <BR><INPUT TYPE='radio' NAME='color' value="Белый">Белый
 <BR><INPUT TYPE='radio' NAME='color' value="Красный">Красный
 <BR><INPUT TYPE='radio' NAME='color' value="Желтый">Желтый
 <BR><INPUT TYPE='radio' NAME='color' value="Зеленый">Зеленый<BR>
 
-<!-- Группа флажков -->
+
 <H2>Группа флажков</H2>
 <BR><INPUT TYPE='checkbox' NAME='fruit' value="Груша">Груша
 <BR><INPUT TYPE='checkbox' NAME='fruit' value="Персик">Персик
@@ -44,14 +30,14 @@
 <TABLE>
 <CAPTION> <fONT SIZE='5'>Выберите страну:</fONT></CAPTION>
 <TR><TD VALIGN='top'>
-<!--Раскрывающийся список-->
+
 <SELECT NAME='COUNTRY' SIZE='1' id="country1">
 <OPTION VALUE='Беларусь'>Беларусь
 <OPTION VALUE='Казахстан'>Казахстан
 <OPTION VALUE='Россия'>Россия
 <OPTION VALUE='Украина'>Украина
 </SELECT></TD>
-<!--Обычный список-->
+
 <TD VALIGN='top'>
 <SELECT NAME='COUNTRIES' SIZE='3' MULTIPLE>
 <OPTION VALUE='Беларусь'>Беларусь
@@ -83,7 +69,7 @@
     <INPUT TYPE='button' VALUE='Сброс значения полей' onclick="resetData()"> 
 </FORM>
 
-<!-- Блок, где будут появляться данные -->
+
 <div id="result" style="margin-top:20px; border:1px solid green; padding:10px; display:none;">
     <h3>Вы отправили следующие данные:</h3>
     <p id="output"></p>
@@ -150,5 +136,7 @@
     }
 </script>
 
+
+</main>
 </body>
 </html>

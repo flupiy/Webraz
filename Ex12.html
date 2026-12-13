@@ -1,40 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>Задание 4 - confirm</title>
+    <title>Практическая №10 — задание 4: confirm</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script src="menu.js"></script>
+<h1>Задание 4. Ссылки и события мыши</h1>
 
-    <h2>Ссылки</h2>
+<div class="task-card">
+    <p><a href="document.pdf" onclick="return downloadPdf();">Скачать документ в формате PDF</a></p>
+    <p><a href="#" onmouseover="setBg('red')" onmouseout="setBg('')">Наведите на меня, чтобы изменить цвет фона</a></p>
+</div>
 
-    <!-- Ссылка на PDF с подтверждением -->
-    <!-- Используем void(0), чтобы ссылка не сработала, если пользователь нажмет "Отмена" -->
-    <p>
-        <a href="javascript:void(0);" onclick="downloadPdf()">
-            Скачать документ в формате PDF
-        </a>
-    </p>
+<script>
+    function downloadPdf() {
+        return confirm("Для загрузки документа требуется программа Acrobat. Продолжить загрузку?");
+    }
 
-    <!-- Ссылка, меняющая фон при наведении -->
-    <p>
-        <a href="#" onmouseover="document.bgColor='red'" onmouseout="document.bgColor='white'">
-            Наведите на меня, чтобы изменить цвет фона
-        </a>
-    </p>
-
-    <script type="text/javascript">
-        function downloadPdf() {
-            // Выводим окно подтверждения
-            var result = confirm("Для загрузки документа требуется программа Acrobat. Продолжить загрузку?");
-            
-            if (result == true) {
-                // Если пользователь согласился, перенаправляем на PDF файл
-                // (Замените 'document.pdf' на реальное имя вашего файла)
-                window.location.href = "document.pdf";
-            }
-        }
-    </script>
-
+    function setBg(color) {
+        document.body.style.backgroundColor = color;
+    }
+</script>
+</main>
 </body>
 </html>

@@ -1,37 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">>
-    <title>Форма</title>
+    <meta charset="UTF-8">
+    <title>30.11 — Форма «Заказ»</title>
 	<link rel="stylesheet" href="style.css">
 	</head>
 <body>
-	<div class="menu-container">
-        <div class="menu-title">СЛОЙ МЕНЮ</div>
-        <br>        
-		<a href="index.html" class="menu-link">Главная</a>
-        <a href="tablicy.html" class="menu-link">Таблицы</a>
-        <a href="anketa.html" class="menu-link">Анкета</a>
-      <a href="zadanie_5.html" class="menu-link">Динамические таблицы</a>
-      <a href="Ex4.html" class="menu-link">Практическая работы 9. Задание 1</a>
-      <a href="Ex5.html" class="menu-link">Практическая работа 9. Задание 2</a>
-      <a href="Ex6.html" class="menu-link">Практическая работа 9. Задание 3</a>
-      <a href="Ex7.html" class="menu-link">Практическая работа 9. Задание 4</a>
-      <a href="Ex8.html" class="menu-link">Практическая работа 9. Задание 5</a>
-    <a href="Ex13.html" class="menu-link">Картинка</a>
-      <a href="uprazhnenie_15.html" class="menu-link">Ссылки на картинке</a>
-      <a href="map5.html" class="menu-link">Карта с ссылками</a>
-      <a href="Ex15.html" class="menu-link">Киргизова задание 6</a>
-      <a href="k1.html" class="menu-link">Янцев 6.1-6.2</a>
-      <a href="kvadrat.html" class="menu-link">9.11</a>
-      <a href="Список.html" class="menu-link">16.11</a>
-      <a href="svetofor.html" class="menu-link">23.11</a>
-      <br>
-    </div>
-<div class="order-block">
-    <h2>Оформление заказа</h2>
+<script src="menu.js"></script>
+<h1>30.11. Форма «Заказ»</h1>
 
-    <!-- Форма ввода -->
+<div class="task-card">
+    
     <div class="order-form">
         <div class="form-group">
             <label for="order-customer">Покупатель:</label>
@@ -53,10 +32,13 @@
             <label for="order-quantity">Количество:</label>
             <input type="number" id="order-quantity" min="1" value="1">
         </div>
-        <button type="button" id="add-order-btn">Добавить в заказ</button>
+        <div>
+            <button type="button" id="add-order-btn">Добавить в заказ</button>
+            <button type="button" class="secondary" id="clear-order-btn">Очистить заказ</button>
+        </div>
     </div>
 
-    <!-- Таблица вывода -->
+    
     <table id="order-table">
         <thead>
             <tr>
@@ -69,11 +51,11 @@
             </tr>
         </thead>
         <tbody>
-            <!-- Сюда будут добавляться строки -->
+            
         </tbody>
     </table>
 
-    <!-- Итоговая стоимость -->
+    
     <div class="order-total">
         Общая стоимость заказа: <span id="order-total-sum">0.00</span> руб.
     </div>
@@ -134,8 +116,17 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('order-quantity').value = '1';
             document.getElementById('order-product').focus(); // Ставим курсор обратно в поле "Товар"
         });
+
+        // Очистка таблицы заказа и итоговой суммы
+        document.getElementById('clear-order-btn').addEventListener('click', function () {
+            document.querySelector('#order-table tbody').innerHTML = '';
+            totalSum = 0;
+            document.getElementById('order-total-sum').textContent = '0.00';
+        });
     }
 });
 </script>
+
+</main>
 </body>
 </html>

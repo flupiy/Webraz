@@ -2,64 +2,76 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Светофор</title>
+    <title>23.11 — Светофор</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="menu-container">
-        <div class="menu-title">СЛОЙ МЕНЮ</div>
-        <br>
-        <a href="index.html" class="menu-link">Главная</a>
-        <a href="tablicy.html" class="menu-link">Таблицы</a>
-        <a href="anketa.html" class="menu-link">Анкета</a>
-      <a href="zadanie_5.html" class="menu-link">Динамические таблицы</a>
-      <a href="Ex4.html" class="menu-link">Практическая работы 9. Задание 1</a>
-      <a href="Ex5.html" class="menu-link">Практическая работа 9. Задание 2</a>
-      <a href="Ex6.html" class="menu-link">Практическая работа 9. Задание 3</a>
-      <a href="Ex7.html" class="menu-link">Практическая работа 9. Задание 4</a>
-      <a href="Ex8.html" class="menu-link">Практическая работа 9. Задание 5</a>
-    <a href="Ex13.html" class="menu-link">Картинка</a>
-      <a href="uprazhnenie_15.html" class="menu-link">Ссылки на картинке</a>
-      <a href="map5.html" class="menu-link">Карта с ссылками</a>
-      <a href="Ex15.html" class="menu-link">Киргизова задание 6</a>
-      <a href="k1.html" class="menu-link">Янцев 6.1-6.2</a>
-      <a href="kvadrat.html" class="menu-link">9.11</a>
-      <a href="Список.html" class="menu-link">16.11</a>
-      
-      <br>
-    </div>
+<script src="menu.js"></script>
+<h1>23.11. Интерактивный светофор</h1>
 
-    <div class="svetofor">
-        <div id="red" class="light" style="background-color: red;"></div>
+<div class="task-card">
+    <div class="svetofor" role="img" aria-label="Светофор">
+        <div id="red" class="light on"></div>
         <div id="yellow" class="light"></div>
         <div id="green" class="light"></div>
     </div>
 
-    <button onclick="changeLight()">Следующий сигнал</button>
+    <div class="traffic-controls">
+        <button type="button" onclick="nextLight()">Следующий сигнал</button>
+        <button type="button" id="auto-btn" class="secondary" onclick="toggleAuto()">Авто: включить</button>
+        <button type="button" class="secondary" onclick="resetLight()">Сбросить</button>
+    </div>
+</div>
 
-    <script>
-        let step = 0; // 0 - красный, 1 - желтый, 2 - зеленый
+<script>
+    const order = ["red", "yellow", "green"];
+    const duration = { red: 3000, yellow: 1200, green: 3000 };
 
-        function changeLight() {
-            let red = document.getElementById("red");
-            let yellow = document.getElementById("yellow");
-            let green = document.getElementById("green");
+    let index = 0;
+    let auto = false;
+    let timer = null;
 
-            red.style.backgroundColor = "#555";
-            yellow.style.backgroundColor = "#555";
-            green.style.backgroundColor = "#555";
+    function showLight() {
+        const color = order[index];
+        order.forEach(function (id) {
+            document.getElementById(id).classList.toggle("on", id === color);
+        });
+    }
 
-            if (step == 0) {
-                red.style.backgroundColor = "red";
-                step = 1;
-            } else if (step == 1) {
-                yellow.style.backgroundColor = "yellow";
-                step = 2;
-            } else {
-                green.style.backgroundColor = "green";
-                step = 0;
-            }
-        }
-    </script>
+    function schedule() {
+        clearTimeout(timer);
+        if (!auto) return;
+        timer = setTimeout(function () {
+            index = (index + 1) % order.length;
+            showLight();
+            schedule();
+        }, duration[order[index]]);
+    }
+
+    function nextLight() {
+        index = (index + 1) % order.length;
+        showLight();
+        schedule(); // если авто включён, отсчёт начинается заново
+    }
+
+    function toggleAuto() {
+        auto = !auto;
+        document.getElementById("auto-btn").textContent =
+            auto ? "Авто: выключить" : "Авто: включить";
+        showLight();
+        schedule();
+    }
+
+    function resetLight() {
+        auto = false;
+        clearTimeout(timer);
+        index = 0;
+        document.getElementById("auto-btn").textContent = "Авто: включить";
+        showLight();
+    }
+
+    showLight();
+</script>
+</main>
 </body>
 </html>

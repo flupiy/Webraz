@@ -1,20 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>Задание 1 - document</title>
+    <title>Практическая №10 — задание 1: document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script type="text/javascript">
-        // Меняем цвет фона и цвет шрифта через объект document
+<script src="menu.js"></script>
+<h1>Задание 1. Объект document</h1>
+
+<div class="task-card">
+    <h2>Спасибо, что пришли к нам на курсы!</h2>
+    <script>
+        // Цвет фона #E7E6D8, цвет шрифта красный
         document.bgColor = "#E7E6D8";
         document.fgColor = "red";
+        // Современные браузеры приоритетнее читают стили, поэтому задаём и их тоже
+        document.body.style.backgroundColor = "#E7E6D8";
+        document.body.style.color = "red";
 
-        // Выводим приветствие
-        document.write("<h2>Спасибо, что пришли к нам на курсы!</h2>");
-        
-        // Выводим дату последней модификации
-        document.write("<hr><p>Дата последней модификации документа: " + document.lastModified + "</p>");
+        document.write("<p>Дата последней модификации документа: " + document.lastModified + "</p>");
     </script>
+    </div>
+</main>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>07.12 — Вариант 26. Слайд-шоу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<h1>07.12. Вариант 26. Слайд-шоу</h1>
+
+<div class="task-card slideshow">
+    <img id="slide" src="GtaVice.jpeg" alt="Слайд">
+</div>
+
+<script>
+    var images = [
+        'GtaVice.jpeg',
+        'Gta3.jpg',
+        'GtaSA.jpg',
+        'Gta4.jpeg'
+    ];
+    var current = 0;
+    setInterval(function () {
+        current = (current + 1) % images.length;
+        document.getElementById('slide').src = images[current];
+    }, 2000);
+</script>
+</main>
+</body>
+</html>

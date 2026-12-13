@@ -1,21 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>Задание 3 - Редирект</title>
-    
-    <script type="text/javascript">
-        // Функция для переадресации
-        function redirect() {
-            window.location.href = "https://slobkoll.ru"; // Адрес, куда перекидываем
-        }
-
-        // Запускаем таймер на 5000 миллисекунд (5 секунд)
-        setTimeout(redirect, 5000);
-    </script>
+    <title>Практическая №10 — задание 3: переадресация</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h2>Вы будете перенаправлены на другой сайт через 5 секунд...</h2>
-    <p>Если этого не произошло, нажмите <a href="https://slobkoll.ru">сюда</a>.</p>
+<script src="menu.js"></script>
+<h1>Задание 3. Переадресация с задержкой 5 секунд</h1>
+
+<div class="task-card">
+    <p>Через <strong>5 секунд</strong> страница автоматически перейдёт на <a href="https://slobkoll.ru">https://slobkoll.ru</a>.</p>
+    <button type="button" onclick="cancelRedirect()">Отменить перенаправление</button>
+</div>
+
+<script>
+    const redirectTimer = setTimeout(function () {
+        window.location.href = "https://slobkoll.ru";
+    }, 5000);
+
+    function cancelRedirect() {
+        clearTimeout(redirectTimer);
+    }
+</script>
+</main>
 </body>
 </html>

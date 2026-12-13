@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>07.12 — Вариант 25. Тест</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<h1>07.12. Вариант 25. Тест по информатике и информации</h1>
+
+<div class="task-card">
+    <form id="quiz" style="display:grid; gap:16px; max-width:560px;">
+        <div class="form-group">
+            <label for="q1">1. Сколько бит в одном байте?</label>
+            <input type="text" id="q1">
+        </div>
+        <fieldset>
+            <legend>2. Минимальная единица количества информации</legend>
+            <label><input type="radio" name="q2" value="бит"> бит</label>
+            <label><input type="radio" name="q2" value="байт"> байт</label>
+            <label><input type="radio" name="q2" value="килобайт"> килобайт</label>
+        </fieldset>
+        <fieldset>
+            <legend>3. Какие устройства относятся к устройствам ввода?</legend>
+            <label><input type="checkbox" name="q3" value="клавиатура"> клавиатура</label>
+            <label><input type="checkbox" name="q3" value="мышь"> мышь</label>
+            <label><input type="checkbox" name="q3" value="монитор"> монитор</label>
+            <label><input type="checkbox" name="q3" value="сканер"> сканер</label>
+        </fieldset>
+        <div>
+            <button type="button" onclick="checkQuiz()">Проверить</button>
+            <button type="reset" class="secondary" onclick="clearResult()">Очистить</button>
+        </div>
+    </form>
+    <div id="result" class="result-box" style="display:none;"></div>
+</div>
+
+<script>
+    function checkedValues(name) {
+        var items = document.querySelectorAll('input[name="' + name + '"]:checked');
+        var values = [];
+        for (var i = 0; i < items.length; i++) values.push(items[i].value);
+        return values;
+    }
+
+    function checkQuiz() {
+        var score = 0;
+
+        var answer1 = document.getElementById('q1').value.trim().toLowerCase();
+        if (answer1 === '8' || answer1 === 'восемь') score++;
+
+        var answer2 = checkedValues('q2')[0];
+        if (answer2 === 'бит') score++;
+
+        var answer3 = checkedValues('q3').sort();
+        var correct3 = ['клавиатура', 'мышь', 'сканер'].sort();
+        if (answer3.length === correct3.length && answer3.every(function (v, i) { return v === correct3[i]; })) score++;
+
+        var marks = ['Неудовлетворительно', 'Удовлетворительно', 'Хорошо', 'Отлично'];
+        var result = document.getElementById('result');
+        result.style.display = 'block';
+        result.textContent = 'Оценка: ' + marks[score] + ' (' + score + ' из 3)';
+    }
+
+    function clearResult() {
+        document.getElementById('result').style.display = 'none';
+    }
+</script>
+</main>
+</body>
+</html>

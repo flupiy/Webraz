@@ -1,123 +1,146 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Таблицы</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            max-width: 500px;
-            margin: 20px auto;
-        }
-
-        th, td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: center;
-        }
-
-        th {
-            background-color: #ffffff;
-            font-weight: bold;
-        }
-
-        .table-title {
-            text-align: center;
-            font-size: 18px;
-            font-weight: bold;
-            margin-top: 30px;
-        }
-    </style>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <title>Практическая работа №2 — Таблицы</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <!-- Блок меню -->
-    <div class="menu-container">
-        <div class="menu-title">СЛОЙ МЕНЮ</div>
-        <br>
-        <a href="index.html" class="menu-link">Главная</a>
-        <a href="anketa.html" class="menu-link">Анкета</a>
-      <a href="zadanie_5.html" class="menu-link">Динамические таблицы</a>
-      <a href="Ex4.html" class="menu-link">Практическая работы 9. Задание 1</a>
-      <a href="Ex5.html" class="menu-link">Практическая работа 9. Задание 2</a>
-      <a href="Ex6.html" class="menu-link">Практическая работа 9. Задание 3</a>
-      <a href="Ex7.html" class="menu-link">Практическая работа 9. Задание 4</a>
-      <a href="Ex8.html" class="menu-link">Практическая работа 9. Задание 5</a>
-        <a href="Ex13.html" class="menu-link">Картинка</a>
-      <a href="uprazhnenie_15.html" class="menu-link">Ссылки на картинке</a>
-      <a href="map5.html" class="menu-link">Карта с ссылками</a>
-      <br>
-    </div>
+<script src="menu.js"></script>
+<h1>Практическая работа №2. Оформление HTML-документа. Таблицы</h1>
+<div class="task-card">
+    <h2>Задание 1 — таблица 5×5</h2>
+    <table class="sample-table">
+        <tr><th></th><th></th><th></th><th></th><th></th></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+</div>
 
-    <!-- ПЕРВАЯ ТАБЛИЦА -->
-    <div class="table-title">Таблица 1</div>
-    <table>
+<div class="task-card">
+    <h2>Задание 2 — объединённые ячейки (colspan и rowspan)</h2>
+    <table class="sample-table">
+        <tr><th colspan="5">Объединённый заголовок</th></tr>
         <tr>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
+            <td rowspan="2">Объёмная ячейка</td>
+            <td>Ячейка</td>
+            <td rowspan="2">Объёмная ячейка</td>
+            <td>Ячейка</td>
+            <td>Ячейка</td>
         </tr>
         <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td>Ячейка</td>
+            <td>Ячейка</td>
+            <td>Ячейка</td>
         </tr>
     </table>
+</div>
 
-    <!-- ВТОРАЯ ТАБЛИЦА -->
-    <div class="table-title">Таблица 2</div>
-    <table>
+<div class="task-card">
+    <h2>Задание 3 — вложенная таблица</h2>
+    <table class="pattern-outer">
+        <colgroup><col style="width:40px;"><col><col style="width:40px;"></colgroup>
+        <tr><td colspan="3" style="height:36px;"></td></tr>
         <tr>
-            <th colspan="5">Объединённый заголовок</th>
+            <td class="side" style="height:200px;"></td>
+            <td style="height:200px; vertical-align:top;">
+                <table class="pattern-table">
+                        <colgroup><col style="width:40px;"><col><col style="width:40px;"></colgroup>
+                    <tr><td colspan="3" style="height:36px;"></td></tr>
+                    <tr>
+                        <td class="side" style="height:128px;"></td>
+                        <td style="height:128px; vertical-align:top;">
+                            <table class="pattern-table">
+                        <colgroup><col style="width:40px;"><col><col style="width:40px;"></colgroup>
+                                <tr>
+                                    <td class="side" rowspan="2"></td>
+                                    <td style="height:36px;"></td>
+                                    <td class="side" rowspan="2"></td>
+                                </tr>
+                                <tr>
+                                    <td style="height:56px; vertical-align:top;">
+                                        <table class="pattern-2x2">
+                                            <tr><td></td><td></td></tr>
+                                            <tr><td></td><td></td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr><td colspan="3" style="height:36px;"></td></tr>
+                            </table>
+                        </td>
+                        <td class="side" style="height:128px;"></td>
+                    </tr>
+                    <tr><td colspan="3" style="height:36px;"></td></tr>
+                </table>
+            </td>
+            <td class="side" style="height:200px;"></td>
         </tr>
-        <tr>
-            <td rowspan="2">Объединённая ячейка</td>
-            <td></td>
-            <td rowspan="2">Объединённая ячейка</td>
-            <td></td>
-            <td rowspan="2">Объединённая ячейка</td>
-        </tr>
-        <tr>
-            <td rowspan="2">Объединённая ячейка</td>
-            <td rowspan="2">Объединённая ячейка</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
+        <tr><td colspan="3" style="height:36px;"></td></tr>
     </table>
+</div>
 
+<div class="task-card">
+    <h2>Задание 4 — цветная вложенная таблица</h2>
+    <table class="pattern-outer">
+        <colgroup><col style="width:40px;"><col><col style="width:40px;"></colgroup>
+        <tr><td colspan="3" style="height:36px; background:#00e1c8;"></td></tr>
+        <tr>
+            <td class="side" style="height:200px; background:#fff9c4;"></td>
+            <td style="height:200px; vertical-align:top;">
+                <table class="pattern-table">
+                        <colgroup><col style="width:40px;"><col><col style="width:40px;"></colgroup>
+                    <tr><td colspan="3" style="height:36px; background:#00e1c8;"></td></tr>
+                    <tr>
+                        <td class="side" style="height:128px; background:#fff9c4;"></td>
+                        <td style="height:128px; vertical-align:top;">
+                            <table class="pattern-table">
+                        <colgroup><col style="width:40px;"><col><col style="width:40px;"></colgroup>
+                                <tr>
+                                    <td class="side" rowspan="2" style="background:#fff9c4;"></td>
+                                    <td style="height:36px; background:#00e1c8;"></td>
+                                    <td class="side" rowspan="2" style="background:#fff9c4;"></td>
+                                </tr>
+                                <tr>
+                                    <td style="height:56px; vertical-align:top;">
+                                        <table class="pattern-2x2">
+                                            <tr>
+                                                <td style="background:#ff1a1a;"></td>
+                                                <td style="background:#1515d0;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="background:#22cc22;"></td>
+                                                <td style="background:#ffef1a;"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr><td colspan="3" style="height:36px; background:#00e1c8;"></td></tr>
+                            </table>
+                        </td>
+                        <td class="side" style="height:128px; background:#fff9c4;"></td>
+                    </tr>
+                    <tr><td colspan="3" style="height:36px; background:#00e1c8;"></td></tr>
+                </table>
+            </td>
+            <td class="side" style="height:200px; background:#fff9c4;"></td>
+        </tr>
+        <tr><td colspan="3" style="height:36px; background:#00e1c8;"></td></tr>
+    </table>
+</div>
+
+<div class="task-card">
+    <h2>Задание 5 — таблица 6×6 с рамкой 1 пиксель</h2>
+    <table class="bordered-1px">
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+</div>
+</main>
 </body>
 </html>
