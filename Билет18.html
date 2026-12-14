@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Билет №18 — Форма с валидацией</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .form-box {
+      max-width: 460px;
+      margin: 40px auto;
+      padding: 24px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: system-ui, sans-serif;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      box-sizing: border-box;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+    }
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.875rem;
+      margin-top: 4px;
+      min-height: 1.1em;
+    }
+    .success-msg {
+      color: #16a34a;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    button[type="submit"] {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Регистрация</h2>
+    <form id="validationForm" novalidate>
+      <div class="field">
+        <label for="name">Имя *</label>
+        <input type="text" id="name" name="name" required placeholder="Введите имя">
+        <div class="error-msg" id="nameError"></div>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон (от 12 до 16 символов) *</label>
+        <input type="tel" id="phone" name="phone" required minlength="12" maxlength="16" placeholder="+79001234567">
+        <div class="error-msg" id="phoneError"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+        <div class="error-msg" id="emailError"></div>
+      </div>
+
+      <div class="field">
+        <label for="city">Город *</label>
+        <select id="city" name="city" required>
+          <option value="">-- Выберите город --</option>
+          <option value="Слободской">Слободской</option>
+          <option value="Киров">Киров</option>
+          <option value="Москва">Москва</option>
+          <option value="Санкт-Петербург">Санкт-Петербург</option>
+          <option value="Казань">Казань</option>
+        </select>
+        <div class="error-msg" id="cityError"></div>
+      </div>
+
+      <button type="submit">Отправить</button>
+      <div class="success-msg" id="formSuccess"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('validationForm');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const city = document.getElementById('city').value;
+
+      const nameError = document.getElementById('nameError');
+      const phoneError = document.getElementById('phoneError');
+      const emailError = document.getElementById('emailError');
+      const cityError = document.getElementById('cityError');
+      const formSuccess = document.getElementById('formSuccess');
+
+      nameError.textContent = '';
+      phoneError.textContent = '';
+      emailError.textContent = '';
+      cityError.textContent = '';
+      formSuccess.textContent = '';
+
+      let isValid = true;
+
+      if (!name) {
+        nameError.textContent = 'Поле «Имя» обязательно для заполнения.';
+        isValid = false;
+      }
+
+      if (!phone) {
+        phoneError.textContent = 'Поле «Телефон» обязательно для заполнения.';
+        isValid = false;
+      } else if (phone.length < 12 || phone.length > 16) {
+        phoneError.textContent = 'Телефон должен содержать от 12 до 16 символов.';
+        isValid = false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        emailError.textContent = 'Поле «Email» обязательно для
+
+
+нения.';
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        emailError.textContent = 'Введите корректный email-адрес.';
+        isValid = false;
+      }
+
+      if (!city) {
+        cityError.textContent = 'Выберите город из списка.';
+        isValid = false;
+      }
+
+      if (isValid) {
+        formSuccess.textContent = 'Данные успешно проверены и отправлены!';
+        form.reset();
+      }
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

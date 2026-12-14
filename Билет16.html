@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Билет №16 — Сетка изображений 4x3</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .grid-4x3 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+    .grid-card {
+      cursor: pointer;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #ccc;
+    }
+    .grid-card img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <main class="grid-4x3" id="galleryGrid">
+    <!-- 12 элементов (4x3). Подставь свои пути/ссылки к изображениям -->
+    <div class="grid-card" data-state="a" data-img-a="img/1a.jpg" data-img-b="img/1b.jpg">
+      <img src="img/1a.jpg" alt="Элемент 1">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/2a.jpg" data-img-b="img/2b.jpg">
+      <img src="img/2a.jpg" alt="Элемент 2">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/3a.jpg" data-img-b="img/3b.jpg">
+      <img src="img/3a.jpg" alt="Элемент 3">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/4a.jpg" data-img-b="img/4b.jpg">
+      <img src="img/4a.jpg" alt="Элемент 4">
+    </div>
+
+    <div class="grid-card" data-state="a" data-img-a="img/5a.jpg" data-img-b="img/5b.jpg">
+      <img src="img/5a.jpg" alt="Элемент 5">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/6a.jpg" data-img-b="img/6b.jpg">
+      <img src="img/6a.jpg" alt="Элемент 6">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/7a.jpg" data-img-b="img/7b.jpg">
+      <img src="img/7a.jpg" alt="Элемент 7">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/8a.jpg" data-img-b="img/8b.jpg">
+      <img src="img/8a.jpg" alt="Элемент 8">
+    </div>
+
+    <div class="grid-card" data-state="a" data-img-a="img/9a.jpg" data-img-b="img/9b.jpg">
+      <img src="img/9a.jpg" alt="Элемент 9">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/10a.jpg" data-img-b="img/10b.jpg">
+      <img src="img/10a.jpg" alt="Элемент 10">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/11a.jpg" data-img-b="img/11b.jpg">
+      <img src="img/11a.jpg" alt="Элемент 11">
+    </div>
+    <div class="grid-card" data-state="a" data-img-a="img/12a.jpg" data-img-b="img/12b.jpg">
+      <img src="img/12a.jpg" alt="Элемент 12">
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.grid-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const isA = card.dataset.state === 'a';
+        card.dataset.state = isA ? 'b' : 'a';
+        img.src = isA ? card.dataset.imgB : card.dataset.imgA;
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

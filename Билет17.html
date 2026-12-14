@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Билет №17 — Смена темы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #f4f5f7;
+      --text: #1a1a1a;
+      --accent: #2563eb;
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --text: #f3f4f6;
+      --accent: #60a5fa;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s;
+    }
+    header, nav, section, footer {
+      max-width: 900px;
+      margin: 16px auto;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: 8px;
+    }
+    nav { display: flex; gap: 16px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    button {
+      padding: 8px 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Элемент 1: Шапка -->
+  <header id="header">
+    <h1>Учебный портал</h1>
+    <button type="button" id="themeToggle">Переключить тему</button>
+  </header>
+
+  <!-- Элемент 2: Навигация -->
+  <nav id="nav">
+    <a href="#sec1">Раздел 1</a>
+    <a href="#sec2">Раздел 2</a>
+    <a href="#sec3">Раздел 3</a>
+  </nav>
+
+  <!-- Элемент 3 -->
+  <section id="sec1">
+    <h2>Раздел 1</h2>
+    <p>Описание первого блока контента.</p>
+  </section>
+
+  <!-- Элемент 4 -->
+  <section id="sec2">
+    <h2>Раздел 2</h2>
+    <p>Описание второго блока контента.</p>
+  </section>
+
+  <!-- Элемент 5 -->
+  <section id="sec3">
+    <h2>Раздел 3</h2>
+    <p>Описание третьего блока контента.</p>
+  </section>
+
+  <!-- Элемент 6: Подвал -->
+  <footer id="footer">
+    <p>2026–2027 учебный год</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
