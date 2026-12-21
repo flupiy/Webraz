@@ -54,7 +54,7 @@
         <a href="Билет16.html">14.12 — Вариант 16.</a>
         <a href="Билет17.html">14.12 — Вариант 17.</a>
         <a href="Билет18.html">14.12 — Вариант 18.</a>
-        <a href="rombs.html">21.12</a>
+        <a href="rombs.html">21.12 — Ромбы</a>
       </section>
     </nav>
   </details>
