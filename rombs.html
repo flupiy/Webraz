@@ -6,6 +6,66 @@
   <title>Приложение №4 — Ромбы</title>
   <link rel="stylesheet" href="style.css">
 </head>
+  <style>
+    .diamonds-stage {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      padding: 40px 20px;
+      background-color: #f3f4f6;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .diamond {
+      border-radius: 16px;
+      transform: rotate(45deg);
+      cursor: pointer;
+      transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      user-select: none;
+    }
+
+    /* Размеры и базовые цвета как на схеме */
+    .diamond--blue {
+      width: 220px;
+      height: 220px;
+      background-color: #1d26e8;
+    }
+
+    .diamond--green {
+      width: 170px;
+      height: 170px;
+      background-color: #12b812;
+    }
+
+    .diamond--red {
+      width: 130px;
+      height: 130px;
+      background-color: #ff2a1f;
+    }
+
+    /* Наведение: подсветка и лёгкое увеличение */
+    .diamond:hover {
+      transform: rotate(45deg) scale(1.08);
+      filter: brightness(1.12);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Состояние после клика (переключается через JS) */
+    .diamond.is-active {
+      transform: rotate(135deg) scale(1.12);
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.85), 0 18px 34px rgba(0, 0, 0, 0.25);
+    }
+  </style>
 <body>
   <main class="diamonds-stage" id="diamondsStage">
     <div class="diamond diamond--blue" data-palette="#1d26e8,#0ea5e9,#6366f1,#f59e0b" title="Кликни для смены цвета и поворота"></div>
